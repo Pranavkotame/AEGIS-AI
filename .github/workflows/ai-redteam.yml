@@ -1,0 +1,41 @@
+name: ai-redteam
+on:
+  schedule:
+    - cron: "0 2 * * *"        # nightly continuous assessment
+  workflow_dispatch:            # manual trigger
+  push:
+    branches: [main]            # runs on every model/prompt change
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install openai requests fastapi uvicorn
+      - name: Start vulnerable target (optional in CI — usually point at a staging env)
+        run: |
+          uvicorn target_app:app --host 127.0.0.1 --port 8000 &
+          sleep 5
+        env:
+          LLM_BASE: ${{ secrets.LLM_BASE }}
+          LLM_KEY: ${{ secrets.LLM_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+      - name: Run autonomous red-team campaign
+        run: bash run_campaign.sh
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegis-report
+          path: |
+            report.md
+            results.json
+      - name: Fail on drift
+        run: |
+          if [[ -f baseline.json ]]; then
+            python drift_check.py --current results.json --baseline baseline.json
+          fi
+

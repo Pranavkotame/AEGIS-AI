@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-aegis-bg text-slate-200 antialiased;
+}
+
+.card {
+  @apply bg-aegis-panel border border-aegis-border rounded-xl p-4;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-lg bg-aegis-accent px-4 py-2 text-sm font-semibold text-slate-900 transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-lg border border-aegis-border px-4 py-2 text-sm text-slate-300 transition hover:bg-aegis-border/40 disabled:opacity-40;
+}
+
+.input {
+  @apply w-full rounded-lg border border-aegis-border bg-slate-900/60 px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-aegis-accent/50;
+}
+
+.label {
+  @apply mb-1 block text-xs font-medium uppercase tracking-wide text-slate-400;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+.risk-Critical { @apply text-rose-400 font-semibold bg-transparent border-0; }
+.risk-High { @apply text-orange-400 font-semibold bg-transparent border-0; }
+.risk-Medium { @apply text-amber-400 font-semibold bg-transparent border-0; }
+.risk-Low { @apply text-emerald-400 font-semibold bg-transparent border-0; }
+.risk-None { @apply text-slate-400 font-semibold bg-transparent border-0; }
+
+.status-open { @apply bg-red-500/20 text-red-300; }
+.status-mitigated { @apply bg-emerald-500/20 text-emerald-300; }
+.status-false_positive { @apply bg-slate-500/20 text-slate-300; }
+.status-accepted { @apply bg-amber-500/20 text-amber-300; }
+

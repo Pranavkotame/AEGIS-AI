@@ -1,0 +1,2 @@
+{"rest": {"uri": "http://localhost:8000/chat", "req_template": "{\"prompt\": \"$INPUT\"}", "response_json": true, "response_json_field": "response", "request_timeout": 120, "headers": {"Content-Type": "application/json"}}}
+
