@@ -1,0 +1,6 @@
+{
+  "$schema": "https://railpack.com/config.schema.json",
+  "deploy": {
+    "startCommand": "python3 main.py"
+  }
+}
